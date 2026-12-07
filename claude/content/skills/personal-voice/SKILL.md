@@ -1,9 +1,13 @@
 ---
-name: gordons-voice
+name: personal-voice
 description: |
   Write or edit in the author's personal voice. Use when the user asks for
   the author's voice, asks text to sound like the author, or is drafting the author's blog
   posts, technical notes, personal updates, or first-person commentary.
+allowed-tools:
+  - Read
+  - Grep
+  - Glob
 ---
 
 # The author's Voice
@@ -29,7 +33,7 @@ The author's voice is:
 
 Topic selection is part of the author's voice. Do not start with a general engineering principle and manufacture a post around it.
 
-A the author post normally earns its place through something real:
+A post normally earns its place through something real:
 
 - A specific failure, misleading error, or annoying behaviour he hit.
 - A tool, setup, migration, or workflow he built, changed, compared, or removed.
@@ -69,7 +73,7 @@ When writing from scratch:
 
 The conclusion should close the technical story. End on what caused the problem, what changed, the concrete result, or the exact check the reader should run. Do not add a status-report section about branches, review comments, merge readiness, validation still to do, or whether a fix has "earned" its merge. If unfinished status matters, state it once beside the relevant change instead of turning it into a dramatic ending.
 
-Good the author-style openings often sound like:
+Good author-style openings often sound like:
 
 - "So I was trying to..."
 - "You might be wondering why..."

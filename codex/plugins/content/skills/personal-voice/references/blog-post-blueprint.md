@@ -1,4 +1,4 @@
-# How to write a the author blog post
+# How to write a blog post
 
 Use this blueprint for drafting or substantially restructuring the author's blog posts. It is a decision guide, not a fill-in-the-blanks template.
 
@@ -17,7 +17,7 @@ Do not preserve a weak habit merely because it appears in the corpus.
 
 ## First decide whether there is a post
 
-A the author post starts with something that actually happened. It normally has all of these:
+A post starts with something that actually happened. It normally has all of these:
 
 - **First-hand seed**: the author encountered, built, fixed, tested, measured, changed, or genuinely discussed it.
 - **Concrete anchor**: an exact product, error, version, command, setting, workflow, observation, or result.
