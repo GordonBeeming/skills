@@ -1,14 +1,14 @@
-# How to write a User blog post
+# How to write a the author blog post
 
-Use this blueprint for drafting or substantially restructuring User's blog posts. It is a decision guide, not a fill-in-the-blanks template.
+Use this blueprint for drafting or substantially restructuring the author's blog posts. It is a decision guide, not a fill-in-the-blanks template.
 
-The evidence base is User's published Xylem corpus from June 2025 through July 2026, with direct editorial feedback and the strongest recent posts weighted above repeated habits in older posts. The corpus contains User's voice, but not every old post is good calibration. Some older posts have stock hooks, dramatic headings, generic takeaways, and polished conclusions that User now rejects.
+The evidence base is the author's published Xylem corpus from June 2025 through July 2026, with direct editorial feedback and the strongest recent posts weighted above repeated habits in older posts. The corpus contains the author's voice, but not every old post is good calibration. Some older posts have stock hooks, dramatic headings, generic takeaways, and polished conclusions that the author now rejects.
 
 ## Authority order
 
 When signals disagree, use this order:
 
-1. User's direct feedback on a draft or idea.
+1. The author's direct feedback on a draft or idea.
 2. The strongest recent calibration posts listed below.
 3. Patterns repeated across several strong posts.
 4. One-off choices in individual posts.
@@ -17,9 +17,9 @@ Do not preserve a weak habit merely because it appears in the corpus.
 
 ## First decide whether there is a post
 
-A User post starts with something that actually happened. It normally has all of these:
+A the author post starts with something that actually happened. It normally has all of these:
 
-- **First-hand seed**: User encountered, built, fixed, tested, measured, changed, or genuinely discussed it.
+- **First-hand seed**: the author encountered, built, fixed, tested, measured, changed, or genuinely discussed it.
 - **Concrete anchor**: an exact product, error, version, command, setting, workflow, observation, or result.
 - **Reader payoff**: something another person can fix, copy, verify, understand, or decide.
 - **Available proof**: safe commands, logs, code, screenshots, measurements, links, a reproduction, or before-and-after behaviour.
@@ -69,9 +69,9 @@ Usually 700–1,600 words.
 
 Use when the post is about trying or changing a way of working:
 
-`need → options or initial choice → what User did → what worked → friction or reversal → result → what he kept`
+`need → options or initial choice → what the author did → what worked → friction or reversal → result → what he kept`
 
-Show the decision boundary. If User built something, found that it worked, and later removed it, that reversal is often the most useful part.
+Show the decision boundary. If the author built something, found that it worked, and later removed it, that reversal is often the most useful part.
 
 Calibration:
 
@@ -102,7 +102,7 @@ Usually 800–1,600 words.
 
 Use only when a real conversation, disagreement, observation, or experiment earned the position:
 
-`real trigger → User's original position → what challenged it → concrete comparison or evidence → bounded position`
+`real trigger → the author's original position → what challenged it → concrete comparison or evidence → bounded position`
 
 The story carries the idea. Do not use a broad principle as a substitute for the story. A metaphor may help one argument without becoming a house style.
 
@@ -140,7 +140,7 @@ The summary should say what happened and what useful outcome the reader gets. It
 
 Within the first two to four short paragraphs, establish:
 
-1. What User was doing or what happened.
+1. What the author was doing or what happened.
 2. The exact failure, surprising behaviour, question, or decision.
 3. Why the reader might care.
 4. Optionally, the bounded result or experiment the post will show.
@@ -179,7 +179,7 @@ Delete sections that only restate the premise, advertise the lesson, or create s
 Keep evidence beside the claim it supports:
 
 - Exact errors and bad output.
-- Commands User ran.
+- Commands the author ran.
 - Broken and corrected snippets.
 - The test that separated two possible causes.
 - Measurements or before-and-after behaviour.
@@ -191,7 +191,7 @@ Do not infer a root cause from an error message alone. If the mechanism was not 
 
 Code should explain a turning point, enable the reader to reproduce the result, or expose the relevant constraint. It should not be included merely to make the post look technical.
 
-Use `I` to own User's experience. Use `you` when helping the reader reproduce or decide something. Use `we` only for a genuinely shared situation or a walkthrough User and the reader are doing together.
+Use `I` to own the author's experience. Use `you` when helping the reader reproduce or decide something. Use `we` only for a genuinely shared situation or a walkthrough the author and the reader are doing together.
 
 Preserve honest uncertainty. `In my case`, `for now`, `probably`, and `I didn't benchmark it` are better than invented certainty.
 
@@ -259,7 +259,7 @@ Never publish customer identities, customer-specific scenarios, private reposito
 
 In public prose, describe precautionary controls as filtering sensitive details such as project names, repository paths, email addresses, or identifying context. Do not casually say that source material contained secrets or customer data; that wording implies an incident even when the controls are preventative.
 
-Restricted material may reveal that a theme is worth exploring, but it cannot supply publishable facts. Reproduce the general technical behaviour independently using invented names, data, code, and scenarios. Do not say or imply that an invented reproduction happened to User or to a customer.
+Restricted material may reveal that a theme is worth exploring, but it cannot supply publishable facts. Reproduce the general technical behaviour independently using invented names, data, code, and scenarios. Do not say or imply that an invented reproduction happened to the author or to a customer.
 
 If the post cannot be supported safely with personal, public, or independently reproduced evidence, do not draft it yet.
 
@@ -274,14 +274,14 @@ If the post cannot be supported safely with personal, public, or independently r
 7. Close the opening thread in one to three paragraphs.
 8. Remove generic hooks, recap, dramatic prose, process theatre, and repeated ideas.
 9. Audit natural internal links to existing projects, published posts, and relevant tag pages.
-10. Run a humanizer pass without stripping out User's informal cadence.
+10. Run a humanizer pass without stripping out the author's informal cadence.
 11. Verify facts, privacy, link targets, code, MDX compilation, and the rendered post.
 
 ## Final check
 
 Before handing over a draft, ask:
 
-- Did this actually happen to User, or is invented material clearly presented as a reproduction rather than an experience?
+- Did this actually happen to the author, or is invented material clearly presented as a reproduction rather than an experience?
 - Is the concrete subject visible in the title and first 150 words?
 - Can the reader say what they will fix, copy, verify, understand, or decide?
 - Does every heading correspond to a real stage of the work?
@@ -323,4 +323,4 @@ Explicit counterexamples:
 - Boilerplate social CTAs and `Happy coding` sign-offs.
 - Conclusions about PR status, review readiness, merge gates, or the work of drafting the article.
 
-The shortest version of this blueprint is: write down the real thing User hit while it is still fresh, include enough receipts that another developer can follow or verify it, and stop when the technical story is finished.
+The shortest version of this blueprint is: write down the real thing the author hit while it is still fresh, include enough receipts that another developer can follow or verify it, and stop when the technical story is finished.
