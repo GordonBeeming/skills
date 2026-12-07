@@ -13,11 +13,7 @@ claude plugin install community@gordon-skills
 ### Codex
 
 ```bash
-git clone git@github.com:GordonBeeming/skills.git
-cd skills
-for s in generic/community/skills/*; do
-  ln -s "$PWD/$s" ~/.codex/skills/"$(basename "$s")"
-done
+codex plugin add community@gordon-codex-skills
 ```
 
 ## Skills

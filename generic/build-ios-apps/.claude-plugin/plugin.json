@@ -1,0 +1,9 @@
+{
+  "name": "build-ios-apps",
+  "description": "Build, run, debug, and profile iOS apps on Simulator: App Intents, launch/runtime debugging, ETTrace performance traces, leak/memgraph capture, a SwiftUI preview browser, and shared SwiftUI patterns (Liquid Glass, performance audits, UI patterns, view refactoring). Wholesale-vendored from openai/plugins, including its XcodeBuildMCP server config.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Gordon Beeming",
+    "url": "https://github.com/GordonBeeming"
+  }
+}

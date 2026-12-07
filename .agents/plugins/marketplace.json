@@ -5,6 +5,16 @@
   },
   "plugins": [
     {
+      "name": "core",
+      "source": "./codex/plugins/core",
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity",
+      "description": "Gordon's always-on workflow set: /work, /review, /skill-fix, azure, git-usage, envlock, cross-agent runners."
+    },
+    {
       "name": "git-workflow",
       "source": {
         "source": "local",
@@ -16,6 +26,18 @@
       },
       "category": "Development",
       "description": "PR lifecycle automation: autopilot PRs, branch and PR review, diff-only blind reviews, backlog triage, unattended approval sweeps, Dependabot batches, GitHub issue planning and security alerts, file uploads."
+    },
+    {
+      "name": "content",
+      "source": {
+        "source": "local",
+        "path": "./codex/plugins/content"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Writing"
     },
     {
       "name": "global",
@@ -40,6 +62,18 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Productivity"
+    },
+    {
+      "name": "build-ios-apps",
+      "source": {
+        "source": "local",
+        "path": "./generic/build-ios-apps"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Development"
     }
   ]
 }

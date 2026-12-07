@@ -1,0 +1,40 @@
+{
+  "_": "Voice registry for say.sh. Voice ids come from the ElevenLabs account (GET /v1/voices). An empty voiceId means the voice is not set up yet. The pronunciation dictionary's upload state lives outside the plugin, in ${XDG_STATE_HOME:-~/.local/state}/generate-voice/dictionary.json. A voice may pin \"settings\" (stability, similarity, seed; flags override) and a measured \"profile\" (f0_hz, pitch_movement_st, chars_per_s ranges) that scripts/voice-check.py holds each take to.",
+  "voices": {
+    "user": {
+      "voiceId": "lZx4bbmCxgHz4Nt3ueRf",
+      "model": "eleven_v4",
+      "note": "User's professional voice clone (ElevenLabs PVC)",
+      "tagsModel": "eleven_v4",
+      "settings": {
+        "stability": 1.0,
+        "similarity": 0.8,
+        "seed": 41821
+      },
+      "profile": {
+        "pitch_search_hz": [
+          65,
+          180
+        ],
+        "f0_hz": [
+          116,
+          132
+        ],
+        "pitch_movement_st": [
+          2.6,
+          4.0
+        ],
+        "chars_per_s": [
+          12.8,
+          15.2
+        ]
+      },
+      "pinned": "Chosen by blind audition on 2026-10-30: User picked the three Eleven v4 takes without audio tags (robust, creative, natural were indistinguishable) over every Multilingual v2 take. v4 robust is pinned because stability is what keeps repeated takes alike. Profile = the picked takes (123-125 Hz, 3.0-3.2 st movement, 14.1 chars/s) widened by a three-seed check on a different script (121-123 Hz, 3.4-3.5 st, 13.7-14.0 chars/s). Clips: ~/Developer/artifacts/voice-audition."
+    },
+    "claire": {
+      "voiceId": "gsm4lUH9bnZ3pjR1Pw7w",
+      "model": "eleven_multilingual_v2",
+      "note": "Claire: neutral, even, polished; a narrator for non-User contexts"
+    }
+  }
+}

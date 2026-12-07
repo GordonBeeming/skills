@@ -1,0 +1,15 @@
+{
+  "fps": 30,
+  "transitionFrames": 12,
+  "exitFrames": 10,
+  "narrationOffsetFrames": 8,
+  "openingOffsetFrames": 24,
+  "padSeconds": 0.9,
+  "floorSeconds": {
+    "title": 3.0,
+    "outro": 4.0,
+    "default": 2.5
+  },
+  "wordsPerSecond": 2.6,
+  "silentSeconds": 4.0
+}

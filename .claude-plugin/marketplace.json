@@ -14,10 +14,22 @@
       "category": "productivity"
     },
     {
+      "name": "build-ios-apps",
+      "description": "Build, run, debug, and profile iOS apps on Simulator: App Intents, launch/runtime debugging, ETTrace performance traces, leak/memgraph capture, a SwiftUI preview browser, and shared SwiftUI patterns (Liquid Glass, performance audits, UI patterns, view refactoring). Wholesale-vendored from openai/plugins, including its XcodeBuildMCP server config.",
+      "source": "./generic/build-ios-apps",
+      "category": "development"
+    },
+    {
       "name": "git-workflow",
       "description": "PR lifecycle automation: autopilot PRs, branch and PR review, diff-only blind reviews, backlog triage, unattended approval sweeps, Dependabot batches, GitHub issue planning and security alerts, file uploads.",
       "source": "./claude/git-workflow",
       "category": "development"
+    },
+    {
+      "name": "content",
+      "description": "Writing and media production: voice work, long-form and social content, branded infographics and decks, and demo-video recording and QA.",
+      "source": "./claude/content",
+      "category": "writing"
     },
     {
       "name": "global",

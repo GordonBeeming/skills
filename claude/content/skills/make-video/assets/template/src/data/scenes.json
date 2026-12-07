@@ -1,0 +1,62 @@
+{
+  "title": "Sample video",
+  "slug": "sample",
+  "voice": "captions",
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "title",
+      "kicker": "make-video sample",
+      "heading": "A video built from a brief",
+      "sub": "Every scene here is data in scenes.json. Change the words, re-render.",
+      "narration": "This is a sample video built from a brief. Every scene is data."
+    },
+    {
+      "id": "s2",
+      "type": "chapter",
+      "label": "01",
+      "heading": "What the scenes look like",
+      "narration": "First, what the scene types look like."
+    },
+    {
+      "id": "s3",
+      "type": "point",
+      "kicker": "Point scene",
+      "heading": "A heading, a line of context, and up to four bullets",
+      "body": "Bullets stagger in one after another.",
+      "bullets": ["Kicker above the heading", "Body text in the muted colour", "Bullets on the alternate surface", "Brand chrome stays put"],
+      "narration": "A point scene has a heading, a line of context and up to four bullets."
+    },
+    {
+      "id": "s4",
+      "type": "stat",
+      "kicker": "Stat scene",
+      "value": "2,000",
+      "unit": "words",
+      "label": "One number that counts up, with the label that gives it meaning.",
+      "narration": "A stat scene shows one number counting up."
+    },
+    {
+      "id": "s5",
+      "type": "chart",
+      "kicker": "Chart scene",
+      "heading": "Bars grow in, largest sets the scale",
+      "bars": [{ "label": "Jul", "value": 24 }, { "label": "Aug", "value": 35 }, { "label": "Sep", "value": 115 }, { "label": "Oct", "value": 41 }],
+      "narration": "A chart scene grows its bars in one after another."
+    },
+    {
+      "id": "s6",
+      "type": "quote",
+      "text": "A rule that keeps getting broken becomes a hook, not more prose.",
+      "by": "The standing rule",
+      "narration": "A quote scene sets one line against the accent rule."
+    },
+    {
+      "id": "s7",
+      "type": "outro",
+      "heading": "Thanks for watching",
+      "cta": "Read the full post",
+      "narration": "Thanks for watching."
+    }
+  ]
+}
