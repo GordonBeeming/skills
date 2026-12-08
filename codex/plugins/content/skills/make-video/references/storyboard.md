@@ -91,5 +91,5 @@ off; the narration is for the one with it on.
 ## Prose
 
 Every on-screen line and every narration line goes through the `humanizer` skill before the gate.
-Personal-brand narration also goes through `content:gordons-voice`: first person, plain, no hype.
+Personal-brand narration also goes through `content:personal-voice`: first person, plain, no hype.
 SSW and client brands keep that brand's register from `brand-guidelines/references/<brand>.md`.

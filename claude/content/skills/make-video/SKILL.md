@@ -104,7 +104,7 @@ Explainer: 5 to 12 scenes. Demo: sections, each with a lower-third title, the ac
 the callouts, and a narration line when voiced. Done: Matt's shape, an intro beat, the before
 beats, the after beats, the outro that names what now exists, then the sign-off in User's
 own words. Every on-screen line and narration line goes through `humanizer`; personal-brand
-narration also through `content:gordons-voice`. About 2.6 narrated words a second, two sentences
+narration also through `content:personal-voice`. About 2.6 narrated words a second, two sentences
 a beat at most.
 
 **Gate `storyboard`:** `EnterPlanMode`, write the storyboard to the plan file as a table (beat,
