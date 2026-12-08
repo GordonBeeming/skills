@@ -24,6 +24,9 @@ nothing the files already say.
 ## Verification everyone runs before reporting
 - `<command>` (typecheck)
 - `<command>` (tests scoped to the owned paths)
+- For a small change (a review fix, a one-workstream follow-up), the scope comes from
+  `node ${CLAUDE_PLUGIN_ROOT}/scripts/affected-tests.mjs --repo <worktree> --worktree`: run the commands it prints
+  and stop there. Never a solution-wide build or the full suite for a small change; CI runs those.
 - `<command>` (format check, when the repo's CI runs one)
 
 ## Report shape

@@ -233,9 +233,19 @@ Per thread, in this order:
    2. Make the fixes and push them. Compile errors a fix would obviously cause are the fixer's to
       catch while writing it; no build or test run happens here.
    3. Reply in each thread with the pushed sha and resolve it (item 3).
-   4. Now build and run the tests locally: the tests for what this round changed, under the env
-      lock when the app or its database is needed. A failure is fixed and pushed as a new commit,
-      and the thread it belongs to gets one more reply naming that sha.
+   4. Now build and run the tests locally, targeted, never the whole application:
+      `node ${CLAUDE_PLUGIN_ROOT}/scripts/affected-tests.mjs --repo <worktree> --base <the last sha this run saw
+      green, else the merge-base>` prints the test projects the round's changes can reach and the
+      command for each. `selected`: run those commands and nothing else (each builds only that
+      project and what it references); no solution build, no full suite. `none`: nothing to run.
+      `all` (a shared build file changed, or a repo it can't read): run `test.command` as it is.
+      CI runs the full build and suite on the push; that is the wider check, and it is not repeated
+      locally. Use the env lock when the app or its database is needed. A failure is fixed and
+      pushed as a new commit, and the thread it belongs to gets one more reply naming that sha.
+
+      The same holds for whoever makes the fix (a teammate, a subagent, the lead): the fix is
+      checked with its own test, or the one test project it sits in, then committed. Nobody builds
+      the solution or runs every project for a review fix.
    5. Green locally: read the PR again for comments that arrived meanwhile. New ones start the
       round again from step 2.
    6. Nothing new, checks green or running clean: re-arm auto-merge through the merge gate in
@@ -260,13 +270,22 @@ Per thread, in this order:
    a back-to-draft note) and its body starts with `PR-level:`. The `pr-reply-guard` hook refuses a
    reply-shaped PR comment while threads are open, and a thread reply that names no pushed commit.
 
-   Every thread you answered is resolved, a bot's and a person's alike. Who raised it changes
-   nothing, and "they should see it and close it themselves" is not a judgement the run gets to
-   make: it leaves the PR looking half-worked and it is never applied evenly across the threads.
-   The only thread left open is one where the fix is not what was asked (you changed the scope,
-   you disagree, or the answer needs User), and then the reply says exactly that and the report
-   names it as open with the reason. Resolving a thread is not agreeing with it; the reply carries
-   the meaning, the resolve carries the state.
+   **Every thread is resolved. None is ever left open for someone else to close.** A bot's and a
+   person's alike, a finding that was fixed and a finding that was declined alike: reply, then
+   resolve, in one step. Resolving a thread is not agreeing with it; the reply carries the meaning,
+   the resolve carries the state. Declining is a decision, and a decided thread is a closed one:
+   "No change:", the reason, resolved. That includes a finding rated High, a finding from a
+   colleague, and a finding User told the run to ignore or keep as is. His answer is the decision;
+   the reply states it as his own ("No change: I'm keeping this as it is because ...") and the thread
+   is resolved in the same call. The reviewer can reopen it if they disagree; that is theirs to do.
+   Never write "leaving this open", "for you to resolve", "feel free to resolve" or anything like
+   it, and never leave a thread unresolved as a courtesy, as a signal of disagreement, or because
+   the fix was smaller than what was asked.
+
+   The one time a thread is open is while a question about it is waiting on User: the run has
+   asked him and he has not answered yet. No reply is posted in that time. The moment he answers,
+   the reply and the resolve go out together. The report never ends with an open thread unless it
+   also shows the unanswered question it is waiting on.
 
    After the push, the reply in each thread is the reviewer's notification. A run never requests
    or re-requests a person's review (`--reviewer`, `--add-reviewer`, a write to
@@ -281,8 +300,8 @@ Per thread, in this order:
    thread in the same breath: `pr-thread.sh done` above, or `pr-thread.sh resolve --repo <o>/<r>
    --thread <thread id>` when the reply already went out.
    A thread with our reply and no resolve is unfinished work, and the "unresolved" count above
-   stays non-zero until it is done. The only thread left open on purpose is one waiting on User's
-   design answer, and the reply on it says so. A thread resolved without our reply reads as unread.
+   stays non-zero until it is done. A thread waiting on User's answer gets no reply until he
+   answers; then it is replied to and resolved together. A thread resolved without our reply reads as unread.
 5. A fix that closes the obvious case and leaves the narrower one (a guard on a rounded value, a null
    check on elements of a nullable list, one side of a symmetric pair) is not closed. Check the narrower
    shape before replying.
@@ -336,14 +355,16 @@ a decision; what changes is what a "true" finding is allowed to do.
   a typo, markdown or formatting. Fix, push, reply with the sha, resolve.
 - **Touches meaning, never edited by the run**: a decision, a term or name, a decider, a status, a
   date, scope, the wording of a rule or a definition. Reply in the thread that this is the agreed
-  outcome of the mapping session (link the map issue) and that it is being raised with User, and
-  leave the thread unresolved.
+  outcome of the mapping session, and hold the reply until User has answered (next item); then
+  reply with his decision and resolve.
 - Unsure which kind it is: it touches meaning.
 - At the end of each round, one `AskUserQuestion` batch lists every meaning finding: what the reviewer
   wants, in one line, with `keep as is` and `change to <the suggested text>` as the options. Only his
-  answer changes content. `keep as is`: reply with his reason and resolve. `change`: make exactly
-  that edit, push, reply with the sha, resolve.
-- The merge gate is unchanged, so the PR waits on those answers rather than on a rewrite. A bot's
+  answer changes content. `keep as is`: reply "No change:" with his reason (link the map issue) and
+  resolve. `change`: make exactly that edit, push, reply with the sha, resolve. Either way the
+  thread is closed in that step.
+- The merge gate is unchanged, so the PR waits on User's answers rather than on a rewrite; once he
+  has answered, no thread is left open. A bot's
   stale block is still cleared by `pr-bot-dismiss.sh` once its threads are resolved.
 - Nobody to ask (unattended): stop at publish and list the open findings in the report.
 
