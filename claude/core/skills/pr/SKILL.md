@@ -55,7 +55,8 @@ in first person, never naming him or any agent. Rule and examples: `references/p
 
 Follow `references/pr-cycle.md` sections 2 (commit), 3 (create), 4 (bot rounds, cap 3), 5 (publish),
 6 (merge), 7 (closing comments on linked issues, after the merge) exactly, stopping at the level
-chosen in step 0. `merge` honours `profile.pr.autoMerge`
+chosen in step 0. `merge` honours `profile.pr.autoMerge` and `profile.pr.requireHumanApproval`
+(`true`: a PR no person has approved is left open and reported as waiting on review, never merged)
 and the merge gate in pr-cycle.md; a `false` there means arm GitHub auto-merge and stop, never a
 direct merge.
 
