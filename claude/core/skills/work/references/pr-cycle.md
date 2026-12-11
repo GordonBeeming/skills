@@ -146,7 +146,11 @@ removed.
 gh api repos/<o>/<r>/rules/branches/<default> --jq '.[] | select(.type=="pull_request") | .parameters'
 ```
 
-  Empty output is an answer: no protection, direct merge once CI is green. A 403 mentioning GitHub
+  Empty output is an answer: no protection, direct merge once CI is green, unless the profile's
+  `pr.requireHumanApproval` is `true`. Then the PR waits for an approval from a person other than
+  its author whatever GitHub enforces: request the reviewers, report it as waiting on review, and
+  leave it open and unarmed. `merge-guard` refuses the merge until that approval exists. One repo
+  can differ from its org through the profile's `repos.<repo>` block. A 403 mentioning GitHub
   Pro is a plan limit; fall back to `gh api repos/<o>/<r>` for merge methods and the PR's own
   `reviewDecision`. `required_approving_review_count >= 1` means bots alone can never merge it and
   User cannot approve his own PR; the done report names the code owners from `.github/CODEOWNERS`.

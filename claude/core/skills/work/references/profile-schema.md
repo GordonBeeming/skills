@@ -69,6 +69,11 @@ Enums: `review.postComments` and `review.approve` are `never`, `ask`, or `always
 - `wayfind.land`: where a PBI's wayfind files end up. `branch` (default): `gb/docs/wayfind-<key>` stays pushed as the research record and is never merged; feature work copies across only what ships. `main`: when User says the wayfinding is done, the wayfind branch goes to a PR with `docs/wayfind/<key>/`. Either way the files live under `docs/wayfind/<key>/` in the wayfind worktree (`clw`/`cow <key>`), and `wayfind-context.sh` tells the session which applies.
 - `claude.account`: the Claude account this org's sessions run on, a config folder under `~/.claude-accounts/<name>` that the `ai-launch` launcher picks for any repo under `~/Developer/github/<org>` or `~/Developer/worktrees/<org>`. A list (`["client-a", "client-a2"]`) means several logins for the org: each new launch takes the one with the most room left in its 5-hour and weekly windows (from the usage the status line records), and a resume goes to the account that holds the conversation. Absent means User's own `~/.claude`. Nothing in a skill reads it.
 - `confidential.terms`: words that name this client (company, product, short forms). `client-leak-guard.sh` blocks a commit, push, PR, issue, comment, release or attached image in any public repo outside this org that contains one, matched case-insensitively as a whole word. The org folder name, its repo folder names and its `claude.account` names are added automatically.
+- `pr.requireHumanApproval`: `true` means a PR is merged or armed only after a person other than
+  its author has approved it, whatever GitHub's branch protection says; `merge-guard` enforces it.
+  `false` (default) leaves it to branch protection.
+- `repos.<repo name, lowercase>`: any profile keys, laid over the org's values for that one repo
+  (`"repos": {"ssw.yakshaver": {"pr": {"requireHumanApproval": false}}}`).
 - `pr.templateQuestions`: `ask` (default) asks User every template field before the PR is created;
   `auto` (personal repos) asks nothing: fields the diff proves are filled from it, fields the run
   cannot know get the empty answer in the template's words, and the answers file records `profile:auto`.
