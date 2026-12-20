@@ -1,6 +1,6 @@
 # build-ios-apps
 
-Build, run, debug, and profile iOS apps on Simulator: App Intents, launch/runtime debugging, ETTrace performance traces, leak/memgraph capture, a SwiftUI preview browser, and shared SwiftUI patterns (Liquid Glass, performance audits, UI patterns, view refactoring). Wholesale-vendored from openai/plugins, including its XcodeBuildMCP server config.
+Build, run, debug, and iOS apps on Simulator: App Intents, launch/runtime debugging, ETTrace performance traces, leak/memgraph capture, a SwiftUI preview browser, and shared SwiftUI patterns (Liquid Glass, performance audits, UI patterns, view refactoring). Wholesale-vendored from openai/plugins, including its XcodeBuildMCP server config.
 
 ## Install
 
